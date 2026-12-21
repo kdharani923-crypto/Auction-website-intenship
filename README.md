@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # AUCTION HOUSE — Luxury Online Auction Platform
 
 A complete, responsive, frontend-only online auction house website inspired by Sotheby's and Christie's. Built with semantic HTML5, modern CSS3, Vanilla JavaScript, Font Awesome icons, Google Fonts, and persistent `localStorage`.
@@ -98,3 +99,6 @@ auction-house/
    ```
    Then visit `http://localhost:8000` in your browser.
 3. No backend, database, or build step is required.
+=======
+# Auction-website-intenship
+>>>>>>> 8958c6304a43e6277d3ac5cbb2c88b1cd21eb650
