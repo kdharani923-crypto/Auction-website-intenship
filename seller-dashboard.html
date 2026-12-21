@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seller Dashboard — AUCTION HOUSE</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+
+  <main class="dashboard-section">
+    <div class="container" id="sellerDashboard">
+      <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="dash-sidebar">
+          <div class="dash-user">
+            <div class="dash-avatar" id="sellerAvatar">CS</div>
+            <h3 id="sellerName">Seller</h3>
+            <p id="sellerCompany">Gallery</p>
+            <span class="badge badge-gold">Verified Consignor</span>
+          </div>
+          <nav class="dash-nav" aria-label="Seller Dashboard Navigation">
+            <button type="button" class="active" data-dash-tab="active">
+              <i class="fa-solid fa-gavel"></i> Active Listings
+            </button>
+            <button type="button" data-dash-tab="sold">
+              <i class="fa-solid fa-circle-check"></i> Sold &amp; Ended
+            </button>
+            <button type="button" data-dash-tab="add">
+              <i class="fa-solid fa-plus-circle"></i> Add New Listing
+            </button>
+            <a href="auctions.html">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Catalogue
+            </a>
+          </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="dash-main">
+          <div class="dash-welcome">
+            <div>
+              <span class="eyebrow" style="color:var(--gold);">Consignor Portal</span>
+              <h1 id="sellerWelcomeTitle">Seller Suite</h1>
+              <p>Create, edit, and manage curated auction lots while monitoring bidder competition.</p>
+            </div>
+            <button type="button" class="btn btn-gold" data-dash-tab="add">
+              <i class="fa-solid fa-plus"></i> List New Item
+            </button>
+          </div>
+
+          <!-- Stats -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon"><i class="fa-solid fa-boxes-stacked"></i></div>
+              <div class="stat-info"><strong class="tabular" id="statTotalListings">0</strong><span>Total Lots</span></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon"><i class="fa-solid fa-signal"></i></div>
+              <div class="stat-info"><strong class="tabular" id="statActiveListings">0</strong><span>Active</span></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon"><i class="fa-solid fa-award"></i></div>
+              <div class="stat-info"><strong class="tabular" id="statSoldListings">0</strong><span>Sold / Ended</span></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon"><i class="fa-solid fa-sack-dollar"></i></div>
+              <div class="stat-info"><strong class="tabular" id="statGrossValue">$0</strong><span>Current Value</span></div>
+            </div>
+          </div>
+
+          <!-- Active Listings -->
+          <section class="dash-panel active" id="panel-active">
+            <div class="dash-panel-header">
+              <h2>Active Auction Listings</h2>
+            </div>
+            <div id="sellerActiveTable"></div>
+          </section>
+
+          <!-- Sold / Ended Listings -->
+          <section class="dash-panel" id="panel-sold">
+            <div class="dash-panel-header">
+              <h2>Sold &amp; Ended Items</h2>
+            </div>
+            <div id="sellerSoldTable"></div>
+          </section>
+
+          <!-- Add / Edit Form -->
+          <section class="dash-panel" id="panel-add">
+            <div class="dash-panel-header">
+              <h2 id="listingFormHeading">Add New Auction Item</h2>
+              <button type="button" class="btn btn-outline btn-sm" id="cancelEditBtn" style="display:none;">Cancel Edit</button>
+            </div>
+            <form id="listingForm">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="listingTitle">Item Title *</label>
+                  <input type="text" id="listingTitle" name="title" class="form-control" placeholder="e.g. Venetian Landscape Oil Painting" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="listingCategory">Category *</label>
+                  <select id="listingCategory" name="category" class="form-control">
+                    <option>Fine Art</option>
+                    <option>Luxury Watches</option>
+                    <option>Rare Jewelry</option>
+                    <option>Antiques</option>
+                    <option>Classic Cars</option>
+                    <option>Collectibles</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="listingStartPrice">Starting Price ($) *</label>
+                  <input type="number" id="listingStartPrice" name="startingPrice" class="form-control" min="10" placeholder="5000" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="listingMinInc">Minimum Bid Increment ($)</label>
+                  <input type="number" id="listingMinInc" name="minIncrement" class="form-control" min="10" value="250" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="listingEndDate">Auction End Date &amp; Time *</label>
+                  <input type="datetime-local" id="listingEndDate" name="endDate" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="listingLocation">Saleroom / Location</label>
+                  <input type="text" id="listingLocation" name="location" class="form-control" placeholder="London Saleroom" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="listingDescription">Detailed Description *</label>
+                <textarea id="listingDescription" name="description" class="form-control" rows="4" placeholder="Describe provenance, condition, dimensions, and historical significance..." required></textarea>
+              </div>
+
+              <div class="form-group">
+                <label class="checkbox-label">
+                  <input type="checkbox" name="premium" />
+                  <span>Feature as a <strong>Premium Lot</strong> with gold highlight badge</span>
+                </label>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Select Curated Image, Paste URL, or Upload File</label>
+                <div style="display:grid;grid-template-columns:160px 1fr;gap:16px;align-items:start;">
+                  <img id="listingImagePreview" src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=900&q=80" alt="Preview" style="width:160px;height:120px;border-radius:var(--radius-sm);border:1px solid var(--border);object-fit:cover;" />
+                  <div>
+                    <input type="url" id="listingImageUrl" class="form-control" placeholder="https://images.unsplash.com/..." style="margin-bottom:8px;" />
+                    <input type="file" id="listingImageFile" accept="image/*" class="form-control" />
+                  </div>
+                </div>
+                <div class="image-preset-grid" id="imagePresets"></div>
+              </div>
+
+              <button type="submit" class="btn btn-gold btn-lg">
+                <i class="fa-solid fa-paper-plane"></i> Publish Auction Listing
+              </button>
+            </form>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

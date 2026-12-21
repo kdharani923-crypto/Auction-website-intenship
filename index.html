@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AUCTION HOUSE — Discover Extraordinary. Bid with Confidence.</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-tag">
+            <i class="fa-solid fa-crown"></i> Premier Online Saleroom
+          </div>
+          <h1>Discover Extraordinary. <span>Bid with Confidence.</span></h1>
+          <p>
+            Access museum-caliber fine art, rare Swiss horology, heirloom gemstones, and collector automobiles curated by world-renowned specialists. Every lot is authenticated, documented, and open for real-time bidding.
+          </p>
+          <div class="hero-cta">
+            <a href="auctions.html" class="btn btn-gold btn-lg">
+              <i class="fa-solid fa-gavel"></i> Explore Auctions
+            </a>
+            <a href="register-to-bid.html" class="btn btn-outline-light btn-lg">
+              Register to Bid <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <strong>$48M+</strong>
+              <span>Annual Hammer Volume</span>
+            </div>
+            <div class="hero-stat">
+              <strong>14,200+</strong>
+              <span>Verified Global Bidders</span>
+            </div>
+            <div class="hero-stat">
+              <strong>98.4%</strong>
+              <span>Authenticity Assurance</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Auctions -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow"><i class="fa-solid fa-star"></i> Curated Highlights</span>
+            <h2 class="section-title">Featured Auction Lots</h2>
+            <p class="section-subtitle">Hand-selected treasures currently accepting live bids across our global salerooms.</p>
+          </div>
+          <a href="auctions.html" class="btn btn-outline">
+            View All Lots <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+        <div class="auction-grid" id="featuredAuctions"></div>
+      </div>
+    </section>
+
+    <!-- Popular Categories -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header center">
+          <span class="eyebrow"><i class="fa-solid fa-layer-group"></i> Departments</span>
+          <h2 class="section-title">Popular Categories</h2>
+          <p class="section-subtitle">Explore specialist departments spanning centuries of craftsmanship, artistry, and enduring value.</p>
+        </div>
+        <div class="category-grid" id="categoriesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Ending Soon -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow"><i class="fa-regular fa-clock"></i> Final Call</span>
+            <h2 class="section-title">Ending Soon</h2>
+            <p class="section-subtitle">Do not miss your opportunity to place a decisive bid before the gavel falls.</p>
+          </div>
+          <a href="auctions.html?sort=ending_soon" class="btn btn-primary btn-sm">
+            See Closing Schedule <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+        <div class="auction-grid cols-4" id="endingSoonAuctions"></div>
+      </div>
+    </section>
+
+    <!-- Upcoming Auction Events -->
+    <section class="section section-dark">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow"><i class="fa-regular fa-calendar"></i> Saleroom Calendar</span>
+            <h2 class="section-title">Upcoming Auction Events</h2>
+            <p class="section-subtitle">Reserve your paddle early for our flagship seasonal evening and specialist sales.</p>
+          </div>
+          <a href="register-to-bid.html" class="btn btn-gold btn-sm">
+            Reserve a Paddle
+          </a>
+        </div>
+        <div class="events-grid" id="upcomingEvents"></div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header center">
+          <span class="eyebrow"><i class="fa-solid fa-quote-left"></i> Client Voices</span>
+          <h2 class="section-title">Trusted by Collectors Worldwide</h2>
+          <p class="section-subtitle">Hear from discerning buyers, advisors, and estate trustees who partner with Auction House.</p>
+        </div>
+        <div class="testimonials-grid" id="testimonialsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="section-sm">
+      <div class="container">
+        <div class="newsletter-box">
+          <div>
+            <span class="eyebrow" style="color:var(--gold);">Private Dispatches</span>
+            <h2>Receive Early Catalogue Previews</h2>
+            <p>Subscribe for weekly highlights, market insight essays, and private invitations before lots open to the public.</p>
+          </div>
+          <form class="newsletter-form" data-newsletter-form>
+            <input type="email" placeholder="Enter your email address" aria-label="Email address" required />
+            <button type="submit" class="btn btn-gold">Subscribe</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auction Details — AUCTION HOUSE</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+
+  <div class="section-sm" style="padding-bottom:12px;">
+    <div class="container">
+      <div class="breadcrumb" style="color:var(--text-muted);margin-bottom:0;">
+        <a href="index.html">Home</a>
+        <i class="fa-solid fa-chevron-right" style="font-size:0.65rem;"></i>
+        <a href="auctions.html">Auctions</a>
+        <i class="fa-solid fa-chevron-right" style="font-size:0.65rem;"></i>
+        <span id="breadcrumbTitle" style="color:var(--text);font-weight:600;">Lot Details</span>
+      </div>
+    </div>
+  </div>
+
+  <main class="section-sm" style="padding-top:16px;">
+    <div class="container">
+      <div id="auctionDetailsRoot"></div>
+
+      <!-- Related Auctions -->
+      <section style="margin-top:64px;">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow"><i class="fa-solid fa-sparkles"></i> Also of Interest</span>
+            <h2 class="section-title">Related Auction Lots</h2>
+          </div>
+          <a href="auctions.html" class="btn btn-outline btn-sm">View Full Catalogue</a>
+        </div>
+        <div class="auction-grid" id="relatedAuctions"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/bidding.js"></script>
+</body>
+</html>

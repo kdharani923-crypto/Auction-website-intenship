@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bidder Dashboard — AUCTION HOUSE</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+
+  <main class="dashboard-section">
+    <div class="container" id="bidderDashboard">
+      <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="dash-sidebar">
+          <div class="dash-user">
+            <div class="dash-avatar" id="bidderAvatar">AH</div>
+            <h3 id="bidderName">Bidder</h3>
+            <p id="bidderEmail">email@example.com</p>
+            <span class="badge badge-gold">Verified Bidder</span>
+          </div>
+          <nav class="dash-nav" aria-label="Bidder Dashboard Navigation">
+            <button type="button" class="active" data-dash-tab="active">
+              <i class="fa-solid fa-gavel"></i> Active Bids <span class="nav-count" id="navCountActive">0</span>
+            </button>
+            <button type="button" data-dash-tab="won">
+              <i class="fa-solid fa-trophy"></i> Won Auctions <span class="nav-count" id="navCountWon">0</span>
+            </button>
+            <button type="button" data-dash-tab="watchlist">
+              <i class="fa-regular fa-heart"></i> Watchlist <span class="nav-count" id="navCountWatch">0</span>
+            </button>
+            <button type="button" data-dash-tab="history">
+              <i class="fa-solid fa-clock-rotate-left"></i> Bid History
+            </button>
+            <button type="button" data-dash-tab="payments">
+              <i class="fa-solid fa-receipt"></i> Payments
+            </button>
+            <button type="button" data-dash-tab="profile">
+              <i class="fa-regular fa-user"></i> Profile
+            </button>
+          </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="dash-main">
+          <div class="dash-welcome">
+            <div>
+              <span class="eyebrow" style="color:var(--gold);">Bidder Suite</span>
+              <h1 id="bidderWelcomeTitle">Welcome back</h1>
+              <p>Monitor live bids, saved watchlist lots, won treasures, and simulated payment settlements.</p>
+            </div>
+            <a href="auctions.html" class="btn btn-gold">
+              <i class="fa-solid fa-compass"></i> Explore Auctions
+            </a>
+          </div>
+
+          <!-- Stats -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon"><i class="fa-solid fa-layer-group"></i></div>
+              <div class="stat-info"><strong class="tabular" id="statTotalBids">0</strong><span>Total Bids</span></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon"><i class="fa-solid fa-bolt"></i></div>
+              <div class="stat-info"><strong class="tabular" id="statActiveBids">0</strong><span>Active Bids</span></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon"><i class="fa-solid fa-trophy"></i></div>
+              <div class="stat-info"><strong class="tabular" id="statWon">0</strong><span>Won Auctions</span></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon"><i class="fa-regular fa-heart"></i></div>
+              <div class="stat-info"><strong class="tabular" id="statWatchlist">0</strong><span>Watchlist</span></div>
+            </div>
+          </div>
+
+          <!-- Panels -->
+          <section class="dash-panel active" id="panel-active">
+            <div class="dash-panel-header">
+              <h2>Active Bids</h2>
+              <a href="auctions.html" class="btn btn-outline btn-sm">Find More Lots</a>
+            </div>
+            <div id="activeBidsTable"></div>
+          </section>
+
+          <section class="dash-panel" id="panel-won">
+            <div class="dash-panel-header">
+              <h2>Won Auctions</h2>
+            </div>
+            <div id="wonAuctionsTable"></div>
+          </section>
+
+          <section class="dash-panel" id="panel-watchlist">
+            <div class="dash-panel-header">
+              <h2>Saved Watchlist</h2>
+            </div>
+            <div id="watchlistGrid"></div>
+          </section>
+
+          <section class="dash-panel" id="panel-history">
+            <div class="dash-panel-header">
+              <h2>Complete Bid History</h2>
+            </div>
+            <div id="bidHistoryTable"></div>
+          </section>
+
+          <section class="dash-panel" id="panel-payments">
+            <div class="dash-panel-header">
+              <h2>Payment History (Simulated)</h2>
+            </div>
+            <div id="paymentHistoryTable"></div>
+          </section>
+
+          <section class="dash-panel" id="panel-profile">
+            <div class="dash-panel-header">
+              <h2>Profile Information</h2>
+            </div>
+            <form id="profileForm">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Full Name</label>
+                  <input type="text" name="name" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Email Address</label>
+                  <input type="email" name="email" class="form-control" readonly style="opacity:0.75;" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Phone Number</label>
+                  <input type="tel" name="phone" class="form-control" placeholder="+91 98201 00000" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">City &amp; Country</label>
+                  <input type="text" name="city" class="form-control" placeholder="Mumbai, India" />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary">
+                <i class="fa-solid fa-floppy-disk"></i> Save Changes
+              </button>
+            </form>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

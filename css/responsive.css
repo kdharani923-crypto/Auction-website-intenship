@@ -1,0 +1,167 @@
+/* ==========================================================================
+   AUCTION HOUSE — Responsive Stylesheet
+   ========================================================================== */
+
+@media (max-width: 1120px) {
+  .nav-links {
+    gap: 16px;
+  }
+
+  .auction-grid.cols-4,
+  .values-grid,
+  .team-grid,
+  .timeline,
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filter-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 960px) {
+  .nav-links {
+    display: none;
+  }
+
+  .mobile-toggle {
+    display: inline-flex;
+  }
+
+  .auction-grid,
+  .category-grid,
+  .events-grid,
+  .testimonials-grid,
+  .blog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .details-layout,
+  .split-grid,
+  .contact-layout,
+  .newsletter-box,
+  .blog-featured,
+  .auth-card,
+  .dashboard-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .dash-sidebar {
+    position: static;
+  }
+
+  .dash-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .dash-nav button,
+  .dash-nav a {
+    width: auto;
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  .auth-visual {
+    padding: 32px 28px;
+  }
+
+  .auction-grid.list-view .auction-card {
+    flex-direction: column;
+  }
+
+  .auction-grid.list-view .card-media {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 680px) {
+  .announcement-bar .container {
+    flex-direction: column;
+    text-align: center;
+    gap: 4px;
+  }
+
+  .section {
+    padding: 58px 0;
+  }
+
+  .hero {
+    min-height: 520px;
+    padding: 60px 0;
+  }
+
+  .hero-stats {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .hero-stat strong {
+    font-size: 1.4rem;
+  }
+
+  .auction-grid,
+  .auction-grid.cols-4,
+  .category-grid,
+  .events-grid,
+  .testimonials-grid,
+  .blog-grid,
+  .values-grid,
+  .team-grid,
+  .timeline,
+  .form-row,
+  .filter-grid,
+  .dash-mini-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .newsletter-box {
+    padding: 28px 22px;
+  }
+
+  .newsletter-form,
+  .bid-form-row {
+    flex-direction: column;
+  }
+
+  .auth-form-wrap {
+    padding: 28px 22px;
+  }
+
+  .bid-summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .countdown-box {
+    gap: 6px;
+  }
+
+  .countdown-unit strong {
+    font-size: 1.2rem;
+  }
+
+  .image-preset-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .nav-actions .btn-text-hide {
+    display: none;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+}
